@@ -12,6 +12,7 @@ Needs Node 22.18 or newer. There is nothing to install.
 - `src/collection.ts`: gallery name, exhibitions, captions and image descriptions
 - `src/site.ts`: page layouts and text
 - `public/`: styles, script, fonts and images
+- Colours: black and white first, indigo `#1E2B6F` as the house colour, saffron `#F0B13A` in small touches. Each exhibition has its own colour in `src/collection.ts`.
 - `docs/`: the finished website. Don't edit it by hand; rebuild it.
 
 GitHub Pages serves `docs/` from the `main` branch.

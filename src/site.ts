@@ -8,7 +8,7 @@ export const routes = ['', ...nav.map(n=>n[0]), ...shows.map(s=>'exhibitions/'+s
 
 const AI = 'AI-generated study';
 const chevron = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 4 8 8-8 8"/></svg>';
-// Temporary mark: seeds leaving a branch. Replace when the logo is approved.
+// Temporary browser icon. Replace when the logo is approved.
 export const mark = '<svg class="mark" aria-hidden="true" viewBox="0 0 40 40" fill="currentColor"><path d="M4 34C6 20 14 10 28 6c-2 14-10 24-24 28Z"/><ellipse cx="33" cy="15" rx="2.2" ry="3.6" transform="rotate(40 33 15)"/><ellipse cx="29" cy="24" rx="2" ry="3.2" transform="rotate(50 29 24)"/><ellipse cx="21" cy="32" rx="1.8" ry="2.8" transform="rotate(64 21 32)"/></svg>';
 
 export function renderPage(path:string){
@@ -17,12 +17,13 @@ export function renderPage(path:string){
   const img = (k:string,alt:string,first=false)=>`<img src="${root}art/${k}.webp" width="${dims[k][0]}" height="${dims[k][1]}" alt="${alt}" ${first?'fetchpriority="high"':'loading="lazy"'}>`;
   const link = (d:string,t:string)=>`<a class="link" href="${to(d)}">${t}</a>`;
   const button = (d:string,t:string)=>`<a class="btn" href="${to(d)}">${t}</a>`;
-  const logo = `<a class="logo" href="${root}" aria-label="${brand}, home">${mark}<span>${brand}</span><bdi lang="fa" dir="rtl">${brandFa}</bdi></a>`;
+  const logo = `<a class="logo" href="${root}" aria-label="${brand}, home"><bdi lang="fa" dir="rtl">${brandFa}</bdi><span>${brand}</span></a>`;
   const links = nav.map(([s,t])=>`<a href="${to(s)}"${path.split('/')[0]===s?' aria-current="page"':''}>${t}</a>`).join('');
   const zoom = (k:string,title:string,credit:string,alt:string,first=false)=>`<button class="zoom" data-title="${title}" data-credit="${credit}" aria-label="Enlarge ${title}">${img(k,alt,first)}</button>`;
   const intro = (t:string,d:string)=>`<div class="intro wrap"><h1>${t}</h1><p>${d}</p></div>`;
   const part = (t:string,b:string)=>`<section class="part"><h2>${t}</h2><div>${b}</div></section>`;
-  const card = (s:Show)=>`<a class="card" href="${to('exhibitions/'+s.slug)}">${img(s.cover,s.coverAlt)}<h3>${s.title}</h3><p>${s.theme}</p></a>`;
+  const tint = (s:Show)=>`--show:${s.colour};--on:${s.on}`;
+  const card = (s:Show)=>`<a class="card" style="${tint(s)}" href="${to('exhibitions/'+s.slug)}">${img(s.cover,s.coverAlt)}<div><h3>${s.title}</h3><p>${s.theme}</p></div></a>`;
 
   let title = '', body = '';
   const show = shows.find(s=>'exhibitions/'+s.slug===path);
@@ -38,11 +39,10 @@ export function renderPage(path:string){
     title = show.title;
     const next = shows[(shows.indexOf(show)+1)%shows.length];
     body = `<div class="cover">${zoom(show.cover,show.title,AI,show.coverAlt,true)}</div>
-    ${intro(show.title,show.theme)}
-    <div class="wrap"><section class="note"><p>${show.note}</p><p>${show.story}</p><small>Exhibition idea. ${show.focus}. The images are AI-generated studies, not works for sale.</small></section></div>
+    <section class="showhead" style="${tint(show)}"><div class="wrap"><div><h1>${show.title}</h1><p>${show.theme}</p></div><div class="note"><p>${show.note}</p><p>${show.story}</p><small>Exhibition idea. ${show.focus}. The images are AI-generated studies, not works for sale.</small></div></div></section>
     <section class="plates wrap" aria-label="Six studies">${show.plates.map((p,i)=>{const k=show.series+'-'+(i+1);const [w,h]=dims[k];return `<figure class="${w/h>1.15?'wide':'tall'}">${zoom(k,p.title,AI,p.alt)}<figcaption><h2>${p.title}</h2><p>${p.caption}</p></figcaption></figure>`}).join('')}</section>
     ${show.museum.length?`<section class="dialogue"><div class="wrap"><h2>Historical references</h2><p>Museum works that informed this idea. No loan or partnership is implied.</p><div class="refs">${show.museum.map(k=>`<figure>${zoom(k,museum[k].title,museum[k].credit+'. The Met, Open Access',museum[k].alt)}<figcaption><h3>${museum[k].title}</h3><p>${museum[k].credit}. <a href="${museumUrl(k)}">The Met</a></p></figcaption></figure>`).join('')}</div></div></section>`:''}
-    <a class="nextshow" href="${to('exhibitions/'+next.slug)}"><div><p>Next exhibition idea</p><h2>${next.title}</h2></div>${img(next.cover,next.coverAlt)}</a>`;
+    <a class="nextshow" style="${tint(next)}" href="${to('exhibitions/'+next.slug)}"><div><p>Next exhibition idea</p><h2>${next.title}</h2></div>${img(next.cover,next.coverAlt)}</a>`;
   } else {
     title = nav.find(n=>n[0]===path)?.[1] ?? 'Credits';
     const pages:Record<string,string> = {
@@ -81,7 +81,7 @@ export function renderPage(path:string){
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${path===''?`${brand}: ${title}`:`${title} | ${brand}`}</title>
 <meta name="description" content="A new London gallery for independent artists from the Middle East and South Asia, made to show their work in the UK and Europe.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex"><meta name="theme-color" content="${show?.colour ?? '#ffffff'}">
 <link rel="icon" href="${root}mark.svg"><link rel="preload" href="${root}fonts/hanken.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${root}style.css"><script defer src="${root}interact.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header>${logo}<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">${links}</nav></header>

@@ -4,13 +4,15 @@ export const brandFa = 'چمروش';
 export type Work = { title:string, alt:string, caption?:string };
 export type Show = {
   slug:string, title:string, theme:string, focus:string, cover:string, series:string,
+  /** Colour taken from the show's own artwork, and the text colour that reads on it. */
+  colour:string, on:string,
   note:string, story:string, museum:string[], plates:Work[], coverAlt:string
 };
 
 export const shows:Show[] = [
   {
     slug:'the-weight-of-nothing', title:'The Weight of Nothing', theme:'Sculpture that contradicts what it is made of', focus:'Sculpture',
-    cover:'weight', series:'weight', museum:[],
+    cover:'weight', series:'weight', colour:'#43525f', on:'#ffffff', museum:[],
     coverAlt:'A pale stone feather several metres tall, balanced on its tip beside a grey sea, with one person looking up at it',
     note:'A marble pillow appears soft enough to sleep on. A feather the height of a house stands on its tip by the shore.',
     story:'In each of these imagined sculptures, you recognise the material just before the object contradicts what it should weigh. The study asks what a sculptor could do with that moment of doubt.',
@@ -25,7 +27,7 @@ export const shows:Show[] = [
   },
   {
     slug:'gardens-of-memory', title:'Gardens of Memory', theme:'Persia, India and the imagined landscape', focus:'Painting and manuscript art',
-    cover:'garden', series:'garden', museum:['m38009','m446580','m452168'],
+    cover:'garden', series:'garden', colour:'#1f5a4c', on:'#ffffff', museum:['m38009','m446580','m452168'],
     coverAlt:'Two deer by a flowering tree and a winding stream, with a turquoise pavilion in the hills',
     note:'An orchard can be a private refuge, a place to hold court or a landscape imagined from a great distance. What does a painter let us see beyond the garden wall?',
     story:'Begin at the edges of these paintings. A cropped terrace, the line of a carpet or a gap between trees sets out a route for the eye. Moving from Tabriz to the Punjab Hills, this proposed exhibition pairs intimate gatherings with scenes of royal ceremony.',
@@ -40,7 +42,7 @@ export const shows:Show[] = [
   },
   {
     slug:'bodies-in-translation', title:'Bodies in Translation', theme:'What a still image can hold of a performance', focus:'Dance and photography',
-    cover:'bodies', series:'bodies', museum:[],
+    cover:'bodies', series:'bodies', colour:'#9c1c28', on:'#ffffff', museum:[],
     coverAlt:'A dancer in red leaping across a concrete courtyard, trailing a long red cloth',
     note:'Red cloth extends the arc of a leap. A turning body leaves a trace in the dark.',
     story:'A performance is over as soon as it happens. These studies look for the part a photograph can keep: a line of cloth, a handful of dust, two people leaning until neither could stand alone.',
@@ -55,7 +57,7 @@ export const shows:Show[] = [
   },
   {
     slug:'the-geometry-of-silence', title:'The Geometry of Silence', theme:'Abstraction, repetition and the architecture of form', focus:'Ceramics and abstraction',
-    cover:'geometry', series:'silence', museum:['m450436'],
+    cover:'geometry', series:'silence', colour:'#dd9a34', on:'#111111', museum:['m450436'],
     coverAlt:'Vermilion disc and a cream arch above a fan of fine lines on textured blue and ochre planes',
     note:'What happens to a pattern when we see just one piece of it? A single star from a tiled wall gives this exhibition its starting point.',
     story:'Look first at the rim of the tile and imagine the missing neighbours. Then turn to the paintings, where an arch, a stair or a border has been lifted out of the building it belonged to and left to stand on its own.',
@@ -70,7 +72,7 @@ export const shows:Show[] = [
   },
   {
     slug:'traces-of-elsewhere', title:'Traces of Elsewhere', theme:'Identity, displacement and the landscapes we carry', focus:'Photography',
-    cover:'traces', series:'traces', museum:[],
+    cover:'traces', series:'traces', colour:'#a5502a', on:'#ffffff', museum:[],
     coverAlt:'A white curtain lifts through an open window overlooking a coastal town',
     note:'Sometimes the strongest memory of a place is a movement. A curtain lifts, a train slows or a figure shifts at the edge of a roof.',
     story:'This study for a photography exhibition follows people who are between places, and the rooms they have just left. Nothing here explains where anyone is going. Each picture offers a different way of remembering where they were.',
