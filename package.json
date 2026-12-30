@@ -1,0 +1,7 @@
+{
+  "name": "chamrosh-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node scripts/snapshot.mjs", "check": "node scripts/verify.mjs" },
+  "engines": { "node": ">=22.18.0" }
+}
